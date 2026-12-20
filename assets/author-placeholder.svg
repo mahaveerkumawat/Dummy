@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="420" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="60%" stop-color="#102C52"/>
+      <stop offset="100%" stop-color="#081629"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2D77D"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7B1C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="50%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0B1F3A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="480" rx="28" fill="url(#bg)"/>
+  <rect width="420" height="480" rx="28" fill="url(#glow)"/>
+  <rect x="14" y="14" width="392" height="452" rx="20" stroke="url(#gold)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Subtle geometric grid -->
+  <path d="M14 140H406M14 280H406M140 14V466M280 14V466" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+  <!-- Stylized minimal portrait silhouette frame -->
+  <circle cx="210" cy="185" r="76" fill="#132D52" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.7"/>
+  <text x="210" y="205" text-anchor="middle" font-family="Georgia, serif" font-size="60" font-weight="700" fill="url(#gold)" letter-spacing="2">MK</text>
+  <circle cx="210" cy="185" r="90" stroke="#059669" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <!-- Accent line -->
+  <rect x="148" y="302" width="124" height="3" rx="1.5" fill="url(#gold)"/>
+  <text x="210" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="1.2">MAHAVEER KUMAWAT</text>
+  <text x="210" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#94A3B8" letter-spacing="2">AUTHOR PHOTO SLOT</text>
+  <rect x="115" y="392" width="190" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.07" stroke="#D4AF37" stroke-opacity="0.3"/>
+  <text x="210" y="411" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#E2E8F0">Replace in config.js → photoUrl</text>
+</svg>

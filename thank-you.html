@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ऑर्डर पुष्टि — 365 दिन में ₹1 करोड़ | 2027 का ब्लूप्रिंट</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js"></script>
+</head>
+<body class="ty-body">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M5 21L11 13L16 16.5L23 7" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 7H23V12" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>2027 ब्लूप्रिंट</strong>
+          <small>ऑर्डर पुष्टि</small>
+        </span>
+      </a>
+      <a href="index.html" class="btn btn--ghost-light btn--sm">← होम पेज पर लौटें</a>
+    </div>
+  </header>
+
+  <main class="ty-main container">
+    <section class="ty-card" id="tyCard">
+      <div class="ty-icon ty-icon--pending" id="tyIcon" aria-hidden="true">!</div>
+      <h1 id="tyTitle">आपके ऑर्डर की स्थिति जाँची जा रही है…</h1>
+      <p class="ty-lead" id="tyLead">कृपया कुछ पल प्रतीक्षा करें।</p>
+
+      <div class="ty-banner" id="tyBanner" hidden></div>
+
+      <div class="ty-summary" id="tySummary" hidden>
+        <div class="ty-row"><span>उत्पाद</span><strong id="tyProduct">365 दिन में ₹1 करोड़ — 2027 का ब्लूप्रिंट</strong></div>
+        <div class="ty-row"><span>ऑर्डर आईडी</span><strong id="tyOrderId">—</strong></div>
+        <div class="ty-row"><span>भुगतान स्थिति</span><strong id="tyStatusText">—</strong></div>
+        <div class="ty-row"><span>नाम</span><strong id="tyName">—</strong></div>
+        <div class="ty-row"><span>ईमेल</span><strong id="tyEmail">—</strong></div>
+        <div class="ty-row"><span>राशि</span><strong id="tyAmount">₹99</strong></div>
+      </div>
+
+      <div class="btn-row" style="justify-content:center;" id="tyActions">
+        <a href="index.html" class="btn btn--navy">मुख्य पेज पर वापस जाएँ</a>
+      </div>
+
+      <div class="ty-steps" id="tySteps" hidden>
+        <h3>2027 की शुरुआत के आपके पहले 3 कदम</h3>
+        <ol>
+          <li>अपनी PDF कॉपी को फ़ोन या लैपटॉप में “2027 ब्लूप्रिंट” नाम के अलग फ़ोल्डर में सहेज लें।</li>
+          <li>सबसे पहले अध्याय 1 और अध्याय 2 पढ़ें, फिर ईमानदार समय-सीमा के साथ नींव वर्कशीट भरें।</li>
+          <li>चरण 1 (जनवरी–मार्च) के लिए <strong>एक</strong> मुख्य हाई-इनकम स्किल चुनें और रोज़ 45 मिनट का समय तय करें।</li>
+        </ol>
+      </div>
+
+      <p style="margin-top:1.75rem; font-size:0.84rem; color:#64748B;">
+        कोई सहायता चाहिए? ईमेल करें: <a id="tySupportLink" href="mailto:support@yourdomain.com" style="color:#047857; font-weight:700; text-decoration:underline;">support@yourdomain.com</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const CFG = window.APP_CONFIG || {};
+      const PRODUCT = CFG.product || {};
+      const ANALYTICS = CFG.analytics || {};
+
+      const params = new URLSearchParams(window.location.search);
+      const status = params.get("status") || "unverified";
+      const orderId = params.get("order_id") || "उपलब्ध नहीं";
+      const paymentId = params.get("payment_id") || "";
+      const token = params.get("token") || "";
+      const name = params.get("name") || "ग्राहक";
+      const email = params.get("email") || "दर्ज नहीं";
+      const amount = params.get("amount") || String(PRODUCT.price ?? 99);
+      const currency = PRODUCT.currencySymbol || "₹";
+
+      const tyIcon = document.getElementById("tyIcon");
+      const tyTitle = document.getElementById("tyTitle");
+      const tyLead = document.getElementById("tyLead");
+      const tyBanner = document.getElementById("tyBanner");
+      const tySummary = document.getElementById("tySummary");
+      const tyActions = document.getElementById("tyActions");
+      const tySteps = document.getElementById("tySteps");
+
+      const supportEmail = PRODUCT.supportEmail || "support@yourdomain.com";
+      const supportLink = document.getElementById("tySupportLink");
+      supportLink.href = "mailto:" + supportEmail;
+      supportLink.textContent = supportEmail;
+
+      document.getElementById("tyProduct").textContent = PRODUCT.fullTitle || "365 दिन में ₹1 करोड़ — 2027 का ब्लूप्रिंट";
+      document.getElementById("tyOrderId").textContent = paymentId ? orderId + " / " + paymentId : orderId;
+      document.getElementById("tyName").textContent = name;
+      document.getElementById("tyEmail").textContent = email;
+      document.getElementById("tyAmount").textContent = currency + amount;
+
+      function fireVerifiedPurchase() {
+        if (ANALYTICS.enableConsoleLogs) {
+          console.log("[सत्यापित खरीद]", { orderId, paymentId, amount });
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "purchase",
+          transaction_id: orderId,
+          value: Number(amount),
+          currency: PRODUCT.currencyCode || "INR"
+        });
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "purchase", {
+            transaction_id: orderId,
+            value: Number(amount),
+            currency: PRODUCT.currencyCode || "INR",
+            items: [{ item_name: PRODUCT.fullTitle, price: Number(amount), quantity: 1 }]
+          });
+        }
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "Purchase", {
+            content_name: PRODUCT.fullTitle,
+            value: Number(amount),
+            currency: PRODUCT.currencyCode || "INR"
+          });
+        }
+      }
+
+      if (status === "verified" && token) {
+        tyIcon.className = "ty-icon ty-icon--success";
+        tyIcon.textContent = "✓";
+        tyTitle.textContent = "भुगतान सत्यापित हो गया! आपका ब्लूप्रिंट तैयार है।";
+        tyLead.textContent = "आपकी खरीद के लिए धन्यवाद। डाउनलोड लिंक की पुष्टि " + email + " पर भी भेज दी गई है।";
+        document.getElementById("tyStatusText").textContent = "सत्यापित एवं पूर्ण";
+        tySummary.hidden = false;
+        tySteps.hidden = false;
+
+        const downloadHref = PRODUCT.downloadUrl
+          ? PRODUCT.downloadUrl + (PRODUCT.downloadUrl.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(token)
+          : "#";
+
+        tyActions.innerHTML = PRODUCT.downloadUrl
+          ? `<a href="${downloadHref}" class="btn btn--emerald btn--lg btn--shine" download>अपनी ई-बुक PDF डाउनलोड करें</a>
+             <a href="index.html" class="btn btn--outline-navy">होम पेज पर जाएँ</a>`
+          : `<button type="button" class="btn btn--emerald btn--lg" disabled>config.js में PDF लिंक जोड़ें</button>
+             <a href="index.html" class="btn btn--outline-navy">होम पेज पर जाएँ</a>`;
+
+        fireVerifiedPurchase();
+      } else if (status === "preview") {
+        tyIcon.className = "ty-icon ty-icon--pending";
+        tyIcon.textContent = "✓";
+        tyTitle.textContent = "टेस्ट प्रीव्यू चेकआउट पूरा हुआ";
+        tyLead.textContent = "यह एक सिमुलेटेड धन्यवाद पृष्ठ है ताकि आप लॉन्च से पहले खरीद के बाद का पूरा अनुभव जाँच सकें।";
+        document.getElementById("tyStatusText").textContent = "प्रीव्यू मोड (कोई शुल्क नहीं)";
+        tyBanner.hidden = false;
+        tyBanner.innerHTML = "<strong>डेवलपर सूचना:</strong> इसमें कोई असली भुगतान नहीं हुआ है और <code>Purchase</code> ट्रैकिंग इवेंट फ़ायर <strong>नहीं</strong> किया गया है। लाइव लॉन्च से पहले <code>config.js</code> में असली Razorpay कीज़, सर्वर सत्यापन और PDF डाउनलोड लिंक जोड़कर <code>previewMode: false</code> करें।";
+        tySummary.hidden = false;
+        tySteps.hidden = false;
+        tyActions.innerHTML = `
+          <a href="index.html#preview" class="btn btn--emerald">सैंपल प्रीव्यू देखें</a>
+          <a href="index.html" class="btn btn--outline-navy">मुख्य पेज पर लौटें</a>
+        `;
+      } else if (status === "failed") {
+        tyIcon.className = "ty-icon ty-icon--failed";
+        tyIcon.textContent = "×";
+        tyTitle.textContent = "भुगतान पूरा नहीं हो सका";
+        tyLead.textContent = "लगता है भुगतान रद्द हो गया या असफल रहा। यदि आपके खाते से राशि कटी है, तो कृपया अपने ईमेल के साथ सपोर्ट टीम से संपर्क करें।";
+        document.getElementById("tyStatusText").textContent = "असफल / रद्द";
+        tySummary.hidden = false;
+        tyActions.innerHTML = `
+          <a href="index.html#pricing" class="btn btn--emerald btn--lg">पुनः भुगतान करें</a>
+          <a href="mailto:${supportEmail}" class="btn btn--outline-navy">सपोर्ट से संपर्क करें</a>
+        `;
+      } else {
+        tyIcon.className = "ty-icon ty-icon--pending";
+        tyIcon.textContent = "?";
+        tyTitle.textContent = "कोई सत्यापित ऑर्डर नहीं मिला";
+        tyLead.textContent = "डिजिटल डाउनलोड लिंक पाने के लिए कृपया मुख्य पेज से चेकआउट पूरा करें।";
+        tyBanner.hidden = false;
+        tyBanner.innerHTML = "<strong>सुरक्षा जाँच:</strong> सुरक्षित डाउनलोड लिंक और <code>Purchase</code> ट्रैकिंग इवेंट केवल सत्यापित सर्वर भुगतान के बाद ही खुलते हैं।";
+        tyActions.innerHTML = `<a href="index.html#pricing" class="btn btn--gold btn--lg">कीमत सेक्शन पर जाएँ — ${currency}${PRODUCT.price ?? 99}</a>`;
+      }
+    })();
+  </script>
+</body>
+</html>
